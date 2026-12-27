@@ -14,20 +14,21 @@ erDiagram
         varchar name UK "max 80, unique ignoring case"
         varchar description "max 300, optional"
         timestamptz created_at
-        timestamptz updated_at
+        timestamptz updated_at "optional, set on each update"
     }
 
     PRODUCT {
         uuid id PK
         varchar sku UK "max 40, upper case"
         varchar name "max 120"
-        varchar description "optional"
-        decimal price "numeric(12,2), greater than 0"
+        varchar description "max 1000, optional"
+        decimal price "numeric(12,2), greater than 0, at most 1000000"
         int stock_quantity "never negative"
-        boolean is_active "soft delete"
+        boolean is_active "soft delete, starts true"
         uuid category_id FK
+        xid version "concurrency token, filled by the database"
         timestamptz created_at
-        timestamptz updated_at
+        timestamptz updated_at "optional, set on each update"
     }
 
     ORDER {
@@ -38,7 +39,7 @@ erDiagram
         decimal discount "numeric(12,2), 0 or more, at most subtotal"
         decimal total "numeric(12,2), subtotal minus discount"
         timestamptz created_at
-        timestamptz updated_at
+        timestamptz updated_at "optional, set on each update"
     }
 
     ORDER_ITEM {
