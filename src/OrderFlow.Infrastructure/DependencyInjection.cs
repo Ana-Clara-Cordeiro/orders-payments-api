@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 using OrderFlow.Infrastructure.Persistence;
+using OrderFlow.Infrastructure.Persistence.Interceptors;
 
 namespace OrderFlow.Infrastructure;
 
@@ -13,7 +14,10 @@ public static class DependencyInjection
         var connectionString = configuration.GetConnectionString("Database")
             ?? throw new InvalidOperationException("Connection string 'Database' was not found.");
 
-        services.AddDbContext<AppDbContext>(options =>
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<AuditInterceptor>();
+
+        services.AddDbContext<AppDbContext>((sp, options) =>
             options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
 
         return services;
