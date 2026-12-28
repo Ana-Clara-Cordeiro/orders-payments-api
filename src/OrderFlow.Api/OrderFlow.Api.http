@@ -1,0 +1,16 @@
+@baseUrl = http://localhost:5299
+
+### Create a category (expected: 201 Created with the id)
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{ "name": "Beverages", "description": "Soft drinks and water" }
+
+### List categories (expected: 200 OK with "Beverages")
+GET {{baseUrl}}/categories
+
+### Same name in lower case (expected: error; 500 for now, 409 after task 15)
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{ "name": "beverages", "description": "Duplicate, differs only in case" }

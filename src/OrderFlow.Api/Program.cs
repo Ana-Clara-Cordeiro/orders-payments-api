@@ -1,9 +1,12 @@
+using OrderFlow.Api.Endpoints;
+using OrderFlow.Application;
 using OrderFlow.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddInfrastructure(builder.Configuration);
-var app = builder.Build();
+builder.Services.AddApplication();
 
-app.MapGet("/", () => "Hello World!");
+var app = builder.Build();
+app.MapCategoryEndpoints();
 
 app.Run();
