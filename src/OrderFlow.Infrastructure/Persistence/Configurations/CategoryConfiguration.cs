@@ -16,6 +16,7 @@ internal sealed class CategoryConfiguration : IEntityTypeConfiguration<Category>
 
         builder.Property(c => c.Name)
             .HasMaxLength(Category.NameMaxLength)
+            .UseCollation("case_insensitive")
             .IsRequired();
 
         builder.Property(c => c.Description)
