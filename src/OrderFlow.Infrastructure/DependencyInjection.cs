@@ -18,7 +18,10 @@ public static class DependencyInjection
         services.AddSingleton<AuditInterceptor>();
 
         services.AddDbContext<AppDbContext>((sp, options) =>
-            options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
+            options
+                .UseNpgsql(connectionString)
+                .UseSnakeCaseNamingConvention()
+                .AddInterceptors(sp.GetRequiredService<AuditInterceptor>()));
 
         return services;
     }
